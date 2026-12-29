@@ -176,7 +176,10 @@ label{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight
 .book h2 em{color:var(--gold-l)}
 .book .eyebrow{color:var(--gold-l)}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
-@media(max-width:860px){.book-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.book-grid{grid-template-columns:minmax(0,1fr)}}
+.book-grid>*,.info-grid>*,.subs>*,.hero .wrap>*,.two>*{min-width:0}
+.days{max-width:100%}
+html{overflow-x:clip;max-width:100%}
 .book label{color:var(--gold-l)}
 .book input,.book select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:var(--cream)}
 .book select option{color:var(--ink)}
