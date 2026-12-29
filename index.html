@@ -193,6 +193,25 @@ html{overflow-x:clip;max-width:100%}
 .slot{border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--cream);border-radius:12px;padding:10px 0;cursor:pointer;font-size:.9rem}
 .slot.on{background:var(--cherry);border-color:var(--cherry)}
 .slot.busy{opacity:.35;text-decoration:line-through;cursor:not-allowed;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.1) 6px 8px)}
+.book{padding:48px 0 56px}
+.bk{max-width:640px;margin:22px auto 0}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps button{flex:1;border:0;border-bottom:3px solid rgba(255,255,255,.2);background:none;color:rgba(253,245,242,.6);padding:8px 2px;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-align:left;white-space:nowrap}
+.steps button.done{border-color:var(--rose);color:var(--cream)}
+.steps button.on{border-color:var(--gold-l);color:var(--gold-l)}
+.stp{display:none}.stp.on{display:block}
+.sv-list{display:grid;gap:8px}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:var(--cream);border-radius:16px;padding:12px 16px;cursor:pointer}
+.sv span{min-width:0}.sv small{display:block;opacity:.7;font-size:.76rem}
+.sv b{font-family:var(--serif);font-size:1.35rem;font-weight:500;color:var(--gold-l);flex:none}
+.sv.on{background:rgba(239,159,184,.2);border-color:var(--rose)}
+.bknote{font-size:.82rem;opacity:.85;margin-top:4px}
+.bkbar{position:sticky;bottom:0;z-index:5;margin-top:16px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#2b1222;border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 -12px 26px -12px rgba(0,0,0,.6)}
+.bkbar .sum{background:none;padding:0;margin-bottom:10px;font-size:.84rem;line-height:1.35;display:flex;justify-content:space-between;gap:10px}
+.bkbar .sum b{color:var(--gold-l);font-weight:600}.bkbar .sum .r{text-align:right;flex:none}
+.bkact{display:flex;gap:8px}.bkact .btn{flex:1;justify-content:center;padding:12px 14px}.bkact .back{flex:0 0 auto;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.bk.done #bookForm{display:none}
+.bk .confirm{margin-top:0}
 .sum{background:rgba(255,255,255,.07);border-radius:var(--r);padding:20px;font-size:.92rem}
 .sum .tot.big{color:var(--gold-l)}
 .confirm{background:var(--gold-l);color:var(--ink);border-radius:var(--r);padding:26px;margin-top:18px}
@@ -291,6 +310,74 @@ table.t td{padding:10px 12px;border-bottom:1px solid rgba(59,26,46,.08);vertical
 .sw input:checked+i::after{transform:translateX(20px)}
 .empty{padding:26px;text-align:center;color:var(--ink2);background:#fff;border-radius:16px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ===== pasada premium: contención (espacio, titular dominante, foto protagonista, dorado fino) ===== */
+:root{--gold-m:linear-gradient(120deg,#b98a35,#ecd18f 45%,#c8963e 70%,#e6c577)}
+.wrap{max-width:1240px;padding:0 clamp(20px,5vw,64px)}
+section{padding:clamp(72px,11vw,148px) 0}
+.book{padding:clamp(56px,8vw,96px) 0}
+h2{font-weight:400;font-size:clamp(2.4rem,6.5vw,4.6rem);letter-spacing:-.02em}
+.eyebrow{font-size:.68rem;letter-spacing:.34em}
+.eyebrow::before{width:46px;background:var(--gold-m);height:1px}
+.btn{padding:12px 26px;font-size:.8rem;letter-spacing:.08em}
+.btn.sm{padding:8px 18px;font-size:.74rem}
+.btn:hover{transform:none;box-shadow:none;background:var(--cherry-d)}
+.btn.ghost{box-shadow:none;background:none;padding-left:4px;padding-right:4px;border-radius:0;border-bottom:1px solid var(--gold);color:var(--ink)}
+.btn.ghost:hover{background:none;color:var(--cherry)}
+/* hero */
+.hero{padding:0;background:radial-gradient(900px 600px at 78% 40%,var(--blush),transparent 68%),var(--cream)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(8px,4vw,60px);min-height:min(100svh,920px);padding-top:clamp(28px,5vw,70px);padding-bottom:clamp(28px,5vw,70px)}
+.hero h1{font-size:clamp(4.2rem,13.5vw,11rem);font-weight:400;line-height:.86;letter-spacing:-.035em}
+.hero h1 .l2{padding-left:.3em;font-weight:400}
+.hero p.lead{font-size:1rem;max-width:21em;margin:clamp(22px,3vw,40px) 0 26px;color:var(--ink2)}
+.hero .cta{gap:22px;align-items:center}
+.hero .chips,.hero .float-card{display:none}
+.hero-art{width:min(100%,560px);aspect-ratio:4/5;max-height:none}
+.hero-art::before{content:"";position:absolute;inset:-7% -9% -4% 14%;border:1px solid transparent;border-radius:50%;background:var(--gold-m) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none}
+.arch{box-shadow:none}
+.sticker{width:96px;height:96px;font-size:.84rem;padding:12px;background:var(--gold-m);right:-2%;bottom:14%}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:clamp(46px,7vw,110px);aspect-ratio:1;right:6%;top:8%;background:radial-gradient(circle at 32% 28%,#fff,#f6dce4 55%,#e7b6c6)}
+.hero::after{width:clamp(22px,3vw,44px);aspect-ratio:1;left:4%;bottom:12%;background:radial-gradient(circle at 32% 28%,#fff3cf,#d9ab4c 60%,#9a6f1f)}
+.hero{position:relative}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto;gap:18px}
+  .hero h1{font-size:clamp(4rem,23vw,7rem)}
+  .hero-art{width:min(92%,400px)}
+  .sticker{display:none}
+}
+.marquee{padding:10px 0;font-size:1.15rem;background:var(--cream);color:var(--cherry);border-top:1px solid rgba(200,150,62,.5);border-bottom:1px solid rgba(200,150,62,.5)}
+.marquee span::after{color:var(--gold)}
+/* servicios y productos: foto + título + texto corto, sin tarjetas */
+.svc-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(36px,5vw,64px) clamp(24px,3.5vw,48px);margin-top:clamp(36px,5vw,64px)}
+.svc{background:none;box-shadow:none;border-radius:0;overflow:visible}
+.svc:hover{transform:none;box-shadow:none}
+.svc .ph{aspect-ratio:4/3;border-radius:20px}
+.svc .ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.svc:hover .ph img{transform:scale(1.04)}
+.svc .body{padding:18px 0 0;gap:4px}
+.svc h3{font-size:1.5rem}
+.svc .body>p{font-size:.9rem;color:var(--ink2);max-width:30em}
+.svc .price{font-size:1.4rem;padding-top:8px;display:flex;align-items:baseline;gap:8px}
+.svc .price small{display:none}
+.svc .btn{align-self:flex-start;margin-top:6px;padding:0 0 3px;border-radius:0;background:none;color:var(--cherry);border-bottom:1px solid var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.svc .btn:hover{background:none;color:var(--ink)}
+.deposit{border:0;border-top:1px solid rgba(200,150,62,.55);border-bottom:1px solid rgba(200,150,62,.55);border-radius:0;background:none;padding:22px 4px;justify-content:center;text-align:left}
+.deposit .coin{background:var(--gold-m);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shop{background:var(--cream)}
+.grid{gap:clamp(34px,4.5vw,56px) clamp(22px,3vw,40px);margin-top:clamp(34px,5vw,60px)}
+.card .ph{border-radius:20px;background:var(--blush)}
+.card h3{font-size:1.3rem}
+.filters button{border-color:transparent;border-bottom:1px solid transparent;border-radius:0;padding:6px 2px;margin-right:12px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.filters button.on{background:none;color:var(--cherry);border-color:transparent transparent var(--gold)}
+/* reseñas, novedades, suscripción */
+.rev{background:none!important;border:0;border-top:1px solid rgba(200,150,62,.55);border-radius:0;padding:22px 4px 8px}
+.rev::before{display:none}
+.news{border-radius:20px}
+.subs{background:var(--blush);color:var(--ink);border-radius:28px}
+.subs h2 em{color:var(--cherry)}.subs .msg{color:var(--ink)}
+.subs input{border-radius:999px;background:#fff}
+footer{padding-top:56px}
 </style>
 </head>
 <body>
@@ -303,7 +390,7 @@ table.t td{padding:10px 12px;border-bottom:1px solid rgba(59,26,46,.08);vertical
       <span class="wm"><b>Valeria</b> <i>Style</i></span>
     </a>
     <nav id="mainnav">
-      <a href="#servicios">Servicios</a><a href="#tienda">Tienda</a><a href="#citas">Citas</a>
+      <a href="#servicios">Servicios</a><a href="#tienda">Tienda</a><a href="#citas">Reservar</a>
       <a href="#resenas">Reseñas</a><a href="#contacto">Contacto</a>
     </nav>
     <button class="panelbtn" id="openPanel" aria-label="Abrir panel de la dueña">🔑 <span>Panel</span></button>
@@ -321,7 +408,7 @@ table.t td{padding:10px 12px;border-bottom:1px solid rgba(59,26,46,.08);vertical
     <div>
       <div class="eyebrow">Pestañas · Faciales · El Paso, TX</div>
       <h1><span class="ln"><span>Valeria</span></span><span class="ln l2"><span>Style</span></span></h1>
-      <p class="lead">Una mirada que se nota desde lejos y una piel que se queda con tu luz. Extensiones, lifting, faciales y la tienda de pestañas que ya amas del Instagram.</p>
+      <p class="lead">Pestañas y faciales hechos a tu medida.</p>
       <div class="cta">
         <a class="btn" href="#citas">Agendar mi cita →</a>
         <a class="btn ghost" href="#tienda">Ver tienda</a>
@@ -380,23 +467,35 @@ table.t td{padding:10px 12px;border-bottom:1px solid rgba(59,26,46,.08);vertical
 
 <section class="book" id="citas">
   <div class="wrap">
-    <div class="eyebrow reveal">Citas</div>
-    <h2 class="reveal">Aparta tu <em>espacio</em>.</h2>
-    <div class="book-grid">
+    <div class="eyebrow">Reservar</div>
+    <h2>Reserva en <em>3 pasos</em>.</h2>
+    <div class="bk" id="bkWrap">
       <form id="bookForm" novalidate>
-        <div class="f"><label for="bkSvc">Servicio</label><select id="bkSvc"></select></div>
-        <div class="f"><label>Día</label><div class="days" id="bkDays"></div><div class="err-t" id="eDay"></div></div>
-        <div class="f"><label>Hora</label><div class="slots" id="bkSlots"></div><div class="err-t" id="eHour"></div></div>
-        <div class="two">
-          <div class="f"><label for="bkName">Nombre</label><input id="bkName" autocomplete="name" placeholder="Tu nombre"><div class="err-t" id="eName"></div></div>
-          <div class="f"><label for="bkTel">Teléfono</label><input id="bkTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="915 555 0123"><div class="err-t" id="eTel"></div></div>
+        <div class="steps" id="bkSteps" role="tablist">
+          <button type="button" data-go="1">1 · Servicio</button><button type="button" data-go="2">2 · Día y hora</button><button type="button" data-go="3">3 · Tus datos</button>
         </div>
-        <button class="btn gold" type="submit" id="bkGo">Reservar y pagar depósito $5 (demo)</button>
+        <div class="stp" data-s="1"><div class="sv-list" id="bkSvcList"></div></div>
+        <div class="stp" data-s="2">
+          <div class="f"><label>Día</label><div class="days" id="bkDays"></div><div class="err-t" id="eDay"></div></div>
+          <div class="f"><label>Hora</label><div class="slots" id="bkSlots"></div><div class="err-t" id="eHour"></div></div>
+        </div>
+        <div class="stp" data-s="3">
+          <div class="two">
+            <div class="f"><label for="bkName">Nombre</label><input id="bkName" autocomplete="name" placeholder="Tu nombre"><div class="err-t" id="eName"></div></div>
+            <div class="f"><label for="bkTel">Teléfono</label><input id="bkTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="915 555 0123"><div class="err-t" id="eTel"></div></div>
+          </div>
+          <p class="bknote">Depósito de <b>$5</b> hoy: se descuenta del total y <b>no es reembolsable</b>. Demo: sin cobro real.</p>
+        </div>
+        <div class="bkbar">
+          <div class="sum" id="bkSum"></div>
+          <div class="bkact">
+            <button class="btn ghost back" type="button" id="bkBack">← Atrás</button>
+            <button class="btn gold" type="button" id="bkNext">Continuar →</button>
+            <button class="btn gold" type="submit" id="bkGo">Reservar · depósito $5</button>
+          </div>
+        </div>
       </form>
-      <div>
-        <div class="sum" id="bkSum"></div>
-        <div class="confirm hide" id="bkConfirm"></div>
-      </div>
+      <div class="confirm hide" id="bkConfirm"></div>
     </div>
   </div>
 </section>
@@ -592,8 +691,8 @@ function wireImages(root=document){
 function renderServices(){
   $('#svcGrid').innerHTML=SERVICES.map(s=>`<article class="svc reveal"><div class="ph">${imgBlock('servicio-'+s.id,s.name,s.tone,svcIcon(s),'Foto')}</div>
    <div class="body"><h3>${esc(s.name)}</h3><div class="meta">≈ ${s.mins>=60?(s.mins/60).toFixed(s.mins%60?1:0).replace('.0',''):''}${s.mins>=60?' h':s.mins+' min'}</div><p>${esc(s.desc)}</p>
-   <div class="price">${money(s.price)}<small>precio de ejemplo</small></div><a class="btn sm" href="#citas" data-pick="${s.id}">Reservar este servicio</a></div></article>`).join('');
-  $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{bk.svc=a.dataset.pick;$('#bkSvc').value=bk.svc;renderBook()}));
+   <div class="price">${money(s.price)}<small>precio de ejemplo</small></div><a class="btn sm" href="#citas" data-pick="${s.id}">Reservar →</a></div></article>`).join('');
+  $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{bk.svc=a.dataset.pick;bk.step=2;$('#bkWrap').classList.remove('done');$('#bkConfirm').classList.add('hide');renderBook()}));
 }
 
 /* ============ tienda ============ */
@@ -703,29 +802,41 @@ function openPay(){
   };
 }
 /* ============ citas ============ */
-const bk={svc:'s1',date:'',time:''};
+const bk={svc:'s1',date:'',time:'',step:1};
 function booked(date,time){return S.appts.some(a=>a.date===date&&a.time===time)}
 function openDays(){const r=[];const d=new Date();for(let i=0;r.length<14&&i<40;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);r.push(x)}return r}
+const shortDate=k=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d);return DIA[x.getDay()]+' '+d+' '+MES[m-1]};
+function setStep(n,user){
+  bk.step=n;
+  $$('#bookForm .stp').forEach(e=>e.classList.toggle('on',+e.dataset.s===n));
+  $$('#bkSteps button').forEach(b=>{const k=+b.dataset.go;b.classList.toggle('on',k===n);b.classList.toggle('done',k<n)});
+  $('#bkBack').style.display=n>1?'':'none';$('#bkNext').style.display=n<3?'':'none';$('#bkGo').style.display=n===3?'':'none';
+  if(user){const r=$('#bkSteps').getBoundingClientRect();if(r.top<70)$('#bkSteps').scrollIntoView({block:'start',behavior:'smooth'})}
+}
+function stepOk(n){
+  if(n<2)return true;
+  $('#eDay').textContent=bk.date?'':'Elige un día.';$('#eHour').textContent=bk.time?'':'Elige una hora.';
+  return !!(bk.date&&bk.time);
+}
+function goStep(n){ // solo se avanza si los pasos previos están completos
+  if(n>2&&!stepOk(2)){n=2}
+  setStep(n,true);
+}
 function renderBook(){
   const sv=SERVICES.find(s=>s.id===bk.svc);
-  $('#bkSvc').innerHTML=SERVICES.map(s=>`<option value="${s.id}" ${s.id===bk.svc?'selected':''}>${esc(s.name)} — ${money(s.price)}</option>`).join('');
+  $('#bkSvcList').innerHTML=SERVICES.map(s=>`<button type="button" class="sv ${s.id===bk.svc?'on':''}" data-id="${s.id}"><span>${esc(s.name)}<small>${s.mins>=60?(s.mins/60).toString().replace('.5',',5')+' h':s.mins+' min'}</small></span><b>${money(s.price)}</b></button>`).join('');
+  $$('#bkSvcList .sv').forEach(b=>b.onclick=()=>{bk.svc=b.dataset.id;renderBook();setStep(2,true)});
   $('#bkDays').innerHTML=openDays().map(d=>{const k=ymd(d);const closed=d.getDay()===0;
     return `<button type="button" class="day ${k===bk.date?'on':''}" data-d="${k}" ${closed?'disabled title="Cerrado"':''}><small>${DIA[d.getDay()]}</small><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></button>`}).join('');
-  $$('#bkDays .day').forEach(b=>b.onclick=()=>{bk.date=b.dataset.d;bk.time='';renderBook()});
+  $$('#bkDays .day').forEach(b=>b.onclick=()=>{bk.date=b.dataset.d;bk.time='';$('#eDay').textContent='';renderBook()});
   const sl=$('#bkSlots');
   if(!bk.date){sl.innerHTML='<span style="opacity:.7;font-size:.88rem">Elige primero un día.</span>'}
   else{const [y,m,d]=bk.date.split('-').map(Number);const dow=new Date(y,m-1,d).getDay();const now=new Date();const today=ymd(now)===bk.date;
     sl.innerHTML=slotsFor(dow).map(t=>{const past=today&&parseInt(t)<=now.getHours();const busy=booked(bk.date,t)||past;
       return `<button type="button" class="slot ${busy?'busy':''} ${t===bk.time?'on':''}" data-t="${t}" ${busy?'disabled aria-label="'+t+' ocupada"':''}>${t}</button>`}).join('');
-    $$('#bkSlots .slot').forEach(b=>b.onclick=()=>{bk.time=b.dataset.t;renderBook()})}
-  const rest=sv.price-DEPOSIT;
-  $('#bkSum').innerHTML=`<h3 style="font-size:1.7rem;margin-bottom:10px">Resumen</h3>
-   <div class="tot"><span>${esc(sv.name)}</span><span>${money(sv.price)}</span></div>
-   <div class="tot"><span>Fecha</span><span>${bk.date?fmtDate(bk.date):'—'}</span></div>
-   <div class="tot"><span>Hora</span><span>${bk.time||'—'}</span></div>
-   <div class="tot"><span>Depósito hoy (apartado)</span><span>${money(DEPOSIT)}</span></div>
-   <div class="tot big"><span>Pagas ese día</span><span>${money(rest)}</span></div>
-   <p style="font-size:.8rem;opacity:.8;margin-top:10px">El depósito se descuenta del total y <b>no es reembolsable</b> si cancelas o no vienes. Demo: sin cobro real.</p>`;
+    $$('#bkSlots .slot').forEach(b=>b.onclick=()=>{bk.time=b.dataset.t;$('#eHour').textContent='';renderBook();setStep(3,true)})}
+  $('#bkSum').innerHTML=`<span><b>${esc(sv.name)}</b><br>${bk.date?shortDate(bk.date):'Día —'} · ${bk.time||'hora —'}</span><span class="r">${money(sv.price)}<br><small>Hoy ${money(DEPOSIT)} · luego ${money(sv.price-DEPOSIT)}</small></span>`;
+  setStep(bk.step||1);
 }
 function validateBook(){
   let ok=true;const set=(id,m)=>{$(id).textContent=m;if(m)ok=false};
@@ -734,6 +845,7 @@ function validateBook(){
   set('#eName',$('#bkName').value.trim().length>=2?'':'Escribe tu nombre.');
   const digits=$('#bkTel').value.replace(/\D/g,'');
   set('#eTel',(digits.length===10||(digits.length===11&&digits[0]==='1'))?'':'Teléfono de 10 dígitos.');
+  if(!ok){const first=(!bk.date||!bk.time)?2:3;setStep(first,true)}
   return ok;
 }
 $('#bookForm').addEventListener('submit',e=>{
@@ -747,10 +859,13 @@ $('#bookForm').addEventListener('submit',e=>{
   c.innerHTML=`<h3>¡Cita confirmada! ✦</h3><p style="margin:6px 0">${esc(a.name)}, te esperamos el <b>${fmtDate(a.date)}</b> a las <b>${a.time}</b> para <b>${esc(sv.name)}</b>.</p>
    <p>Depósito de apartado: <b>${money(DEPOSIT)}</b> (demo) · Pagas ese día: <b>${money(sv.price-DEPOSIT)}</b></p><p class="ref">Ref. ${a.id}</p>
    <p style="font-size:.78rem;margin-top:6px">Dirección de ejemplo · 1234 Ejemplo Blvd., Suite 7, El Paso, TX</p>`;
+  c.innerHTML+=`<button type="button" class="btn sm" id="bkAgain" style="margin-top:12px">Reservar otra cita</button>`;
+  $('#bkWrap').classList.add('done');$('#bkAgain').onclick=()=>{$('#bkWrap').classList.remove('done');c.classList.add('hide');bk.step=1;renderBook()};
   c.scrollIntoView({behavior:'smooth',block:'center'});
-  bk.time='';$('#bkName').value='';$('#bkTel').value='';renderBook();
+  bk.time='';bk.step=1;$('#bkName').value='';$('#bkTel').value='';renderBook();
 });
-$('#bkSvc').addEventListener('change',e=>{bk.svc=e.target.value;renderBook()});
+$('#bkNext').onclick=()=>goStep(bk.step+1);$('#bkBack').onclick=()=>setStep(bk.step-1,true);
+$$('#bkSteps button').forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
 
 /* ============ reseñas ============ */
 let stars=0;
